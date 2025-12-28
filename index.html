@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binary Translator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  margin: 0;
+  color: #fff;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 520px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 1.9rem;
+}
+
+p {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+
+.example {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 15px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 0.95rem;
+}
+
+button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.35);
+}
+
+.result {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 14px;
+  min-height: 52px;
+  font-size: 1.1rem;
+  text-align: center;
+  word-break: break-word;
+}
+
+footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Binary Translator</h1>
+</div>
+
+<textarea id="binaryInput" placeholder="Contoh: 01101000,01100001,01101001"></textarea>
+
+<button onclick="translateBinary()">Terjemahkan</button>
+
+<div class="result" id="result">Hasil terjemahan akan muncul di sini</div>
+
+<footer>
+  Simple logic, warm feeling ✨
+</footer>
+
+  </div>  <script>
+    function translateBinary() {
+      const input = document.getElementById('binaryInput').value;
+      const resultBox = document.getElementById('result');
+
+      if (!input.trim()) {
+        resultBox.textContent = 'Masukkan kode biner terlebih dahulu.';
+        return;
+      }
+
+      const binaries = input.split(',');
+      let output = '';
+
+      try {
+        binaries.forEach(bin => {
+          const cleanBin = bin.trim();
+          if (!/^[01]+$/.test(cleanBin)) throw 'invalid';
+          const charCode = parseInt(cleanBin, 2);
+          output += String.fromCharCode(charCode);
+        });
+
+        resultBox.textContent = output;
+      } catch {
+        resultBox.textContent = 'Format biner tidak valid.';
+      }
+    }
+  </script></body>
+  </html>
